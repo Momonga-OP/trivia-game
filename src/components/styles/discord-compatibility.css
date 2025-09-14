@@ -1,0 +1,420 @@
+/* Discord Compatibility Styles
+   These styles ensure the trivia game displays correctly when embedded in Discord
+   as an Activity, following Discord's UI guidelines */
+
+/* Base adjustments for Discord environment */
+.discord-optimized {
+  --discord-bg-primary: #36393f;
+  --discord-bg-secondary: #2f3136;
+  --discord-text-normal: #dcddde;
+  --discord-interactive: #b9bbbe;
+  --discord-interactive-hover: #dcddde;
+  --discord-brand: #5865f2;
+}
+
+/* Adjust font sizes for Discord */
+body.in-discord {
+  font-size: 14px;
+}
+
+body.in-discord h1 {
+  font-size: 24px;
+}
+
+body.in-discord h2 {
+  font-size: 20px;
+}
+
+body.in-discord h3 {
+  font-size: 16px;
+}
+
+/* Adjust spacing for Discord's compact UI */
+body.in-discord .main-content {
+  padding: 12px;
+  max-width: 100%;
+}
+
+/* Fix for icon visibility in Discord */
+body.in-discord .fa-youtube,
+body.in-discord .fa-discord,
+body.in-discord .fa-times {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Ensure buttons are properly sized and visible */
+body.in-discord button {
+  min-height: 32px;
+  padding: 4px 16px;
+}
+
+/* Adjust game container for Discord */
+body.in-discord .game-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Ensure question text is readable */
+body.in-discord .question-text {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* Make answer options more compact */
+body.in-discord .option-item {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+/* Adjust modal dialogs */
+body.in-discord .modal-content {
+  max-width: 90%;
+  max-height: 80vh;
+}
+
+/* Ensure proper spacing in player profiles */
+body.in-discord .player-profile {
+  padding: 8px;
+}
+
+body.in-discord .player-avatar {
+  width: 32px;
+  height: 32px;
+}
+
+/* Disable animations for better performance in Discord */
+body.in-discord .animated {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Disable most animations on mobile for better performance, but keep loading screen animations */
+@media (max-width: 768px) {
+  body.in-discord *:not(.dofus-egg, .dofus-egg *, .egg-image, .loading-circle, .loading-circle *, .logo-glow) {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  /* Preserve transform for eggs but disable for other elements */
+  body.in-discord *:not(.dofus-egg, .dofus-egg *, .egg-image, .loading-circle, .loading-circle *, .dofus-eggs-container, .dofus-eggs-container *) {
+    transform: none !important;
+  }
+}
+
+/* Ensure proper display on mobile Discord */
+@media (max-width: 500px) {
+  body.in-discord .game-container {
+    padding: 8px;
+  }
+  
+  body.in-discord .option-item {
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  
+  body.in-discord .question-text {
+    font-size: 15px;
+  }
+}
+
+/* Fix for Discord dark theme compatibility */
+body.in-discord {
+  color-scheme: dark;
+  background-color: var(--discord-bg-primary);
+  color: var(--discord-text-normal);
+}
+
+/* Fix for Discord badge visibility - make it a compact button */
+.discord-badge {
+  display: inline-flex;
+  align-items: center;
+  position: fixed;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(47, 49, 54, 0.5);
+  color: #fff;
+  padding: 3px;
+  border-radius: 4px;
+  font-size: 0; /* Hide text */
+  z-index: 100;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(79, 84, 92, 0.2);
+  width: auto;
+  max-width: auto;
+  transition: opacity 0.3s, background-color 0.2s;
+  height: 16px;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.discord-badge:hover {
+  opacity: 1;
+  background-color: rgba(47, 49, 54, 0.8);
+}
+
+/* Ensure Discord icons are visible */
+.discord-badge i.fab,
+.discord-badge i.fas {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-family: "Font Awesome 5 Free", "Font Awesome 5 Brands" !important;
+  font-size: 10px;
+}
+
+.discord-badge .fa-discord {
+  color: #5865f2;
+}
+
+/* Make participant count a tooltip on hover */
+.participant-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #5865f2;
+  color: white;
+  padding: 0 3px;
+  border-radius: 10px;
+  font-size: 8px;
+  min-width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.voice-badge {
+  margin-left: 5px;
+  color: #43b581;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.voice-badge i.fa-microphone {
+  color: #43b581;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-size: 10px;
+}
+
+/* Position the participants and voice panels */
+.participants-container,
+.voice-participants-container {
+  position: fixed;
+  top: 30px;
+  right: 5px;
+  width: 140px;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: rgba(32, 34, 37, 0.95);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  z-index: 99;
+  border: 1px solid rgba(79, 84, 92, 0.4);
+  animation: slide-in 0.2s ease-out;
+  color: #fff;
+}
+
+/* Responsive adjustments for Discord badge */
+@media (max-width: 500px) {
+  .discord-badge {
+    padding: 2px;
+    top: 3px;
+    right: 3px;
+    height: 14px;
+  }
+  
+  .discord-badge i.fab,
+  .discord-badge i.fas {
+    font-size: 8px;
+  }
+  
+  .participant-count {
+    font-size: 7px;
+    min-width: 10px;
+    height: 10px;
+  }
+}
+
+/* Fix for icons not displaying in Discord */
+.fa,
+.fas,
+.far,
+.fab,
+.fa-discord,
+.fa-youtube,
+.fa-times,
+.fa-cog,
+.fa-arrow-right,
+.fa-star,
+.fa-clock,
+.fa-trophy,
+.fa-users,
+.fa-info-circle,
+.fa-play,
+.fa-question,
+.fa-book {
+  /* !important flags to override any other styles */
+  font-family: 'Font Awesome 5 Free', 'Font Awesome 5 Brands' !important;
+  font-weight: 900;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Specific icon fixes */
+.fa-discord:before {
+  content: "\f392";
+}
+
+.fa-youtube:before {
+  content: "\f167";
+}
+
+.fa-times:before {
+  content: "\f00d";
+}
+
+.fa-cog:before {
+  content: "\f013";
+}
+
+/* Ensure social icons are visible */
+.social-icon i,
+.close-button i,
+.social-icon svg,
+.close-button svg {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-size: 1.2em;
+}
+
+/* Discord mode specific styles - applies to Discord activities and mobile */
+@media (max-width: 600px), (any-pointer: coarse) {
+  .social-icon,
+  .close-button {
+    /* Increase size for better visibility */
+    font-size: 120%;
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Add background color to make icons more visible */
+  .social-icon.discord {
+    background-color: rgba(88, 101, 242, 0.5);
+    position: relative;
+  }
+  
+  .social-icon.youtube {
+    background-color: rgba(255, 0, 0, 0.5);
+    position: relative;
+  }
+  
+  .close-button {
+    background-color: rgba(255, 77, 77, 0.4);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    position: relative;
+  }
+  
+  /* Add icon outlines for better visibility */
+  .social-icon i,
+  .close-button i,
+  .social-icon svg,
+  .close-button svg,
+  .fa,
+  .fas,
+  .far,
+  .fab,
+  svg[data-icon],
+  svg.svg-inline--fa {
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.8);
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+    color: white !important;
+    stroke: rgba(0, 0, 0, 0.8);
+    stroke-width: 0.5px;
+  }
+}
+
+/* Fallback text for icons that fail to load */
+.social-icon.discord:after {
+  content: attr(data-fallback);
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+}
+
+.social-icon.youtube:after {
+  content: attr(data-fallback);
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+}
+
+.close-button:after {
+  content: 'X';
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+}
+
+.social-icon.discord[data-failed="true"]:after,
+.social-icon.youtube[data-failed="true"]:after,
+.close-button[data-failed="true"]:after {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: white;
+}
+
+/* Fix for FontAwesome SVG icons */
+svg[data-icon] path,
+svg.svg-inline--fa path {
+  fill: white !important;
+  stroke: rgba(0, 0, 0, 0.8);
+  stroke-width: 0.5px;
+}
+
+/* Add background to SVG icons for better visibility */
+svg[data-icon],
+svg.svg-inline--fa {
+  background-color: rgba(140, 82, 255, 0.2);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+/* Ensure icon font is loaded */
+@font-face {
+  font-family: 'Font Awesome 5 Free';
+  font-display: block;
+  font-weight: 900;
+  font-style: normal;
+  src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.woff2') format('woff2'),
+       url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-solid-900.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Font Awesome 5 Brands';
+  font-display: block;
+  font-weight: 400;
+  font-style: normal;
+  src: url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-brands-400.woff2') format('woff2'),
+       url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/webfonts/fa-brands-400.woff') format('woff');
+}

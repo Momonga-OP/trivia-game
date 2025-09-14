@@ -1,0 +1,159 @@
+.participants-container {
+  position: fixed;
+  top: 30px;
+  right: 5px;
+  width: 120px;
+  background-color: rgba(32, 34, 37, 0.95);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  overflow: hidden;
+  border: 1px solid rgba(79, 84, 92, 0.4);
+  animation: slide-in 0.2s ease-out;
+  color: #fff;
+  max-height: 150px;
+  font-size: 9px;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.participants-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 5px;
+  background-color: rgba(47, 49, 54, 0.95);
+  border-bottom: 1px solid rgba(79, 84, 92, 0.4);
+  height: 16px;
+}
+
+.participants-header h3 {
+  margin: 0;
+  font-size: 9px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.close-button {
+  background: none;
+  border: none;
+  color: #b9bbbe;
+  cursor: pointer;
+  font-size: 9px;
+  padding: 0;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: #fff;
+}
+
+.participants-list {
+  max-height: 120px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.participant-item {
+  display: flex;
+  align-items: center;
+  padding: 3px 5px;
+  transition: background-color 0.2s;
+  height: 16px;
+}
+
+.participant-item:hover {
+  background-color: rgba(79, 84, 92, 0.3);
+}
+
+.participant-avatar {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 4px;
+  background-color: #36393f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.participant-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.default-avatar {
+  color: #b9bbbe;
+  font-size: 6px;
+}
+
+.participant-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.participant-name {
+  font-size: 8px;
+  font-weight: 500;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+.host-badge {
+  margin-left: 2px;
+  color: #faa61a;
+  font-size: 6px;
+}
+
+.participant-status {
+  font-size: 6px;
+  color: #b9bbbe;
+  margin-top: 0;
+}
+
+.no-participants {
+  padding: 5px;
+  text-align: center;
+  color: #b9bbbe;
+  font-size: 8px;
+}
+
+/* Discord-specific optimizations */
+@media (max-width: 500px) {
+  .participants-container {
+    width: 100px;
+    right: 5px;
+    top: 30px;
+  }
+  
+  .participants-list {
+    max-height: 100px;
+  }
+  
+  .participant-name {
+    max-width: 60px;
+  }
+}
